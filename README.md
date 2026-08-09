@@ -62,7 +62,8 @@ CodeGateway 想解决的核心问题：**让"我和 AI 的关系"从一次性、
 | 会话 checkpoint | ✅ | 每 N 轮生成，带 cutoff 标记 |
 | 对话分类打标 | ✅ | `question_tags` / `message_tags`，**关键词/正则**分类 |
 | LLM 摘要（非截断折叠） | 🚧 | 当前折叠为**截断式**（拼接消息行），非 LLM 摘要 |
-| 短期/长期记忆显式分层 | 🚧 | 目前靠 `type='checkpoint'` 隐式区分，无显式冷热分层 |
+| 短期/长期记忆显式分层 | 🚧 | 目前靠 `type='checkpoint'` 隐式区分；设计见 [`docs/superpowers/specs/2026-08-09-memory-system-design.md`](docs/superpowers/specs/2026-08-09-memory-system-design.md)（融合 OpenClaw + Hermes） |
+| 策展核心 / Dreaming 晋升 | 📋 | L1 硬顶 MEMORY/USER + 后台情节晋升（同上设计文档） |
 | 定时自主整理 | 📋 | Cron 调度器 `calculateNextRun` 为 stub 且未接入 |
 
 ### 多端接入 / Multi-Client
@@ -259,6 +260,7 @@ codegateway/
 
 ### 近期 / Near-term（打磨已有雏形）
 
+- **[记忆] 分层记忆系统（OpenClaw + Hermes）** — 落地 L1 硬顶策展核心、L3 情节检索、Dreaming 晋升；设计见 [`2026-08-09-memory-system-design.md`](docs/superpowers/specs/2026-08-09-memory-system-design.md)。
 - **[记忆] LLM 摘要替代截断折叠** — 把 checkpoint 折叠从"拼接消息行"升级为真正的 LLM 摘要，显著提升长期记忆质量。
 - **[记忆] 显式短期/长期分层** — 引入冷热分层与"记忆晋升"机制，明确 context 搬运策略。
 - **[Agent] `edit` / `apply_patch` 工具** — 从整文件覆盖升级为增量编辑，减少 token 与出错面。
